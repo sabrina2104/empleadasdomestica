@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¿Cuánto hay que pagarle a una trabajadora doméstica por días al liquidarla?</title>
-<meta name="claude:search" content="Calculadora de liquidación para trabajadoras y trabajadores domésticos que trabajan por días u horas en Colombia. La persona escribe cuánto paga por día, los días a la semana, las horas, las fechas del contrato y el motivo del retiro, y ve la prima, las cesantías, los intereses, las vacaciones y la indemnización. Muestra el pago mínimo por día y por hora de 2026. Liquidador de empleada doméstica.">
+<title>¿Cuánto hay que pagarle al liquidar a quien trabaja por días o por horas?</title>
+<meta name="claude:search" content="Calculadora de liquidación para quienes trabajan por días o por horas en Colombia, en el servicio doméstico, un comercio u otro oficio. La persona escribe cuánto paga por día o por hora, los días a la semana, las horas, las fechas del contrato y el motivo del retiro, y ve la prima, las cesantías, los intereses, las vacaciones y la indemnización. Muestra el pago mínimo por día y por hora de 2026. Liquidador de empleada doméstica y de trabajador por horas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -55,8 +55,8 @@ body{margin:0;background:#fff}
 </head>
 <body>
 <div class="calc-liq" id="calc-liq">
-  <h1>¿Cuánto hay que pagarle a una trabajadora doméstica por días al liquidarla?</h1>
-  <p class="lead">Escriba cuánto le paga por cada día, cuántos días a la semana trabaja y las fechas del contrato. La calculadora suma la prima, las cesantías con sus intereses, las vacaciones y, si hay despido sin justa causa, la indemnización. <span class="tag">Trabajo doméstico por días u horas, 2026</span></p>
+  <h1>¿Cuánto hay que pagarle al liquidar a quien trabaja por días o por horas?</h1>
+  <p class="lead">Escriba cuánto le paga, cuántos días a la semana y cuántas horas trabaja, y las fechas del contrato. La calculadora suma la prima, las cesantías con sus intereses, las vacaciones y, si hay despido sin justa causa, la indemnización. <span class="tag">Servicio doméstico, comercio y otros trabajos por días u horas, 2026</span></p>
 
   <div class="card">
     <h3>Lo mínimo que se puede pagar en 2026</h3>
@@ -69,13 +69,19 @@ body{margin:0;background:#fff}
 
   <div class="card">
     <h3>El trabajo</h3>
-    <div class="grid3">
-      <div><label for="cl-diasSem">Días a la semana</label><select id="cl-diasSem"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
-      <div><label for="cl-horas">Horas por día</label><select id="cl-horas"><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option></select></div>
-      <div><label for="cl-pago">Pago por día, sin transporte</label><input type="text" id="cl-pago" class="big" inputmode="numeric" autocomplete="off"></div>
+    <div class="grid">
+      <div><label for="cl-oficio">Tipo de trabajo</label>
+        <select id="cl-oficio"><option value="dom" selected>Servicio doméstico</option><option value="otro">Otro (comercio, restaurante…)</option></select></div>
+      <div><label for="cl-modo">Se le paga</label>
+        <select id="cl-modo"><option value="dia" selected>Por día</option><option value="hora">Por hora</option></select></div>
     </div>
-    <div class="hint">Escriba el pago de cada día sin el auxilio de transporte. Si le paga una suma que ya incluye el transporte, réstele lo del transporte.</div>
-    <div class="chk"><input type="checkbox" id="cl-aux" checked><label for="cl-aux" style="margin:0;color:inherit;font-size:inherit">Recibe auxilio de transporte (no vive donde trabaja)</label></div>
+    <div class="grid3" style="margin-top:12px">
+      <div><label for="cl-diasSem">Días a la semana</label><select id="cl-diasSem"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+      <div><label for="cl-horas">Horas por día</label><select id="cl-horas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option></select></div>
+      <div><label for="cl-pago" id="cl-lPago">Pago por día, sin transporte</label><input type="text" id="cl-pago" class="big" inputmode="numeric" autocomplete="off"></div>
+    </div>
+    <div class="hint" id="cl-hPago">Escriba lo que paga por cada día sin el auxilio de transporte. Si la suma ya incluye el transporte, réstele esa parte.</div>
+    <div class="chk"><input type="checkbox" id="cl-aux" checked><label for="cl-aux" style="margin:0;color:inherit;font-size:inherit">Recibe auxilio de transporte (gana hasta dos salarios mínimos y se desplaza para trabajar)</label></div>
 
     <hr class="sep">
     <h3>El contrato</h3>
@@ -130,14 +136,15 @@ body{margin:0;background:#fff}
   <h2>Cómo se calcula</h2>
   <div class="card">
     <ul class="note">
-      <li><b>Salario del mes.</b> Se multiplica el pago de cada día por los días a la semana y por 4,33, el promedio de semanas de un mes, como lo hace el Ministerio del Trabajo en el Concepto 13664 de 2025.</li>
-      <li><b>Pago mínimo.</b> El salario mínimo de 2026 es de $1'750.905 (Decreto 1469 de 2025) y en el trabajo por días se paga en proporción al tiempo trabajado (Decreto 0993 de 2026). Quien no trabaja todos los días hábiles tiene derecho al descanso dominical en proporción al tiempo laborado (Código Sustantivo del Trabajo, art. 173, num. 5); por eso el mínimo por día suma la sexta parte de un día de descanso. La hora vale el salario mínimo dividido entre 210: 42 horas a la semana repartidas en 6 días y multiplicadas por 30, según la metodología del Concepto 16177 de 2023 del Ministerio del Trabajo.</li>
+      <li><b>A quién aplica.</b> A toda persona con contrato laboral que trabaje algunos días a la semana o por horas, en un hogar, un comercio o cualquier otro lugar. Las prestaciones del Código Sustantivo del Trabajo se reconocen en proporción al tiempo laborado. Para el servicio doméstico, el Decreto 0993 de 2026 fija además una jornada de mínimo cuatro horas continuas y máximo nueve diarias, y la entrega de dotación tres veces al año.</li>
+      <li><b>Salario del mes.</b> Si se paga por hora, el pago del día es el valor de la hora por las horas trabajadas. Luego se multiplica el pago de cada día por los días a la semana y por 4,33, el promedio de semanas de un mes, como lo hace el Ministerio del Trabajo en el Concepto 13664 de 2025.</li>
+      <li><b>Pago mínimo.</b> El salario mínimo de 2026 es de $1'750.905 (Decreto 1469 de 2025) y en el trabajo por días o por horas se paga en proporción al tiempo trabajado; para el servicio doméstico lo reitera el Decreto 0993 de 2026. Quien no trabaja todos los días hábiles tiene derecho al descanso dominical en proporción al tiempo laborado (Código Sustantivo del Trabajo, art. 173, num. 5); por eso el mínimo por día suma la sexta parte de un día de descanso. La hora vale el salario mínimo dividido entre 210: 42 horas a la semana repartidas en 6 días y multiplicadas por 30, según la metodología del Concepto 16177 de 2023 del Ministerio del Trabajo.</li>
       <li><b>Auxilio de transporte.</b> Son $249.095 al mes (Decreto 1470 de 2025) y se paga solo por los días trabajados (Ley 15 de 1959, art. 2, parágrafo, y Decreto 1258 de 1959, art. 5), o sea $8.303 por día. Para liquidar la prima y las cesantías se suma al salario (Ley 1 de 1963, art. 7). No entra en las vacaciones ni en la indemnización.</li>
       <li><b>Prima.</b> Son 30 días de salario por año, pagados en junio y diciembre, y le corresponde también a quien trabaja por días (Código Sustantivo del Trabajo, art. 306, modificado por la Ley 1788 de 2016). La calculadora liquida el semestre en curso, o todo el contrato si nunca se pagó.</li>
-      <li><b>Cesantías.</b> Un mes de salario por cada año trabajado (Código Sustantivo del Trabajo, art. 249). Al terminar el contrato se le pagan directamente a la trabajadora. La calculadora cuenta el año en curso, o todo el contrato si nunca se consignaron.</li>
+      <li><b>Cesantías.</b> Un mes de salario por cada año trabajado (Código Sustantivo del Trabajo, art. 249). Al terminar el contrato, las que no se hayan consignado en el fondo se le pagan directamente al trabajador (Ley 50 de 1990, art. 99). La calculadora cuenta el año en curso, o todo el contrato si nunca se consignaron.</li>
       <li><b>Intereses.</b> El 12 % anual sobre las cesantías, en proporción al tiempo (Ley 52 de 1975). Si nunca se pagaron, se calculan año por año.</li>
       <li><b>Vacaciones.</b> 15 días hábiles por año, pagados con el salario ordinario (Código Sustantivo del Trabajo, arts. 186 y 192). Al terminar el contrato se pagan las que no disfrutó, en proporción al tiempo.</li>
-      <li><b>Indemnización.</b> Solo en despido sin justa causa (Código Sustantivo del Trabajo, art. 64). En contrato indefinido, con salario menor a 10 salarios mínimos, son 30 días de salario por el primer año y 20 por cada año siguiente, en proporción a la fracción. En contrato fijo, son los salarios del tiempo que faltaba, con un mínimo de 15 días. Antes de despedir, el empleador debe escuchar a la trabajadora sobre los hechos (Ley 2466 de 2025, art. 7, par. 6).</li>
+      <li><b>Indemnización.</b> Solo en despido sin justa causa (Código Sustantivo del Trabajo, art. 64). En contrato indefinido, con salario menor a 10 salarios mínimos, son 30 días de salario por el primer año y 20 por cada año siguiente, en proporción a la fracción. En contrato fijo, son los salarios del tiempo que faltaba, con un mínimo de 15 días. Según el artículo 7 de la Ley 2466 de 2025, antes de despedir el empleador debe seguir un procedimiento disciplinario; en el servicio doméstico y en las empresas de menos de diez trabajadores, basta con escuchar antes al trabajador sobre los hechos.</li>
       <li><b>Lo que no cubre.</b> Los aportes a salud, pensión y riesgos laborales, que se pagan cada mes por la PILA; la dotación; la sanción por no pagar a tiempo; las horas extra, y los salarios que se deban. Si el pago cambió durante el contrato, el resultado es aproximado. La calculadora cuenta todos los meses de 30 días y redondea al peso.</li>
       <li><b>Si no le pagan.</b> Puede presentar una queja ante el Ministerio del Trabajo o usar su calculadora laboral, que tiene la opción de trabajador por días.</li>
     </ul>
@@ -229,16 +236,19 @@ function calc(){
   const fijo = motivo === 'sin' && $('tipo').value === 'fijo';
   $('boxPact').classList.toggle('hide', !fijo);
 
-  const p = {pago: parse($('pago').value), dSem: +$('diasSem').value, aux: $('aux').checked,
+  const h = +$('horas').value, porHora = $('modo').value === 'hora', dom = $('oficio').value === 'dom';
+  const valor = parse($('pago').value);
+  $('lPago').textContent = porHora ? 'Pago por hora, sin transporte' : 'Pago por día, sin transporte';
+  $('hPago').textContent = porHora ? 'Escriba lo que paga por cada hora. El auxilio de transporte se suma aparte, por cada día trabajado.' : 'Escriba lo que paga por cada día sin el auxilio de transporte. Si la suma ya incluye el transporte, réstele esa parte.';
+  const p = {pago: porHora ? valor * h : valor, dSem: +$('diasSem').value, aux: $('aux').checked,
     ini: fecha('ini'), fin: fecha('fin'), motivo, tipo: $('tipo').value, pact: fijo ? fecha('pact') : null,
     primaPag: $('primaPag').value === 'si', cesPag: $('cesPag').value === 'si',
     vacDisf: Math.max(0, Number($('vacDisf').value) || 0)};
-  const h = +$('horas').value;
   $('mHoraS').textContent = `Con el descanso proporcional, ${fmt(HORA*7/6)} por hora. Con ${h} horas al día, el mínimo es ${fmt(minDia(h))}`;
 
   for(const [f, n] of [[p.ini,'El primer día'],[p.fin,'El último día']].concat(fijo ? [[p.pact,'La fecha del contrato fijo']] : []))
     if(!valida(f)) return limpiar(`${n} no existe: ${MESES[f.m-1]} de ${f.a} no tiene ${f.d} días.`);
-  if(!p.pago) return limpiar('Escriba cuánto le paga por cada día de trabajo.');
+  if(!p.pago) return limpiar(porHora ? 'Escriba cuánto le paga por cada hora de trabajo.' : 'Escriba cuánto le paga por cada día de trabajo.');
   if(n360(p.fin) < n360(p.ini)) return limpiar('El último día de trabajo no puede ser anterior al primero.');
   if(fijo && n360(p.pact) < n360(p.fin)) return limpiar('La fecha en que terminaba el contrato fijo no puede ser anterior al último día de trabajo.');
 
@@ -253,10 +263,13 @@ function calc(){
   $('sInd').textContent = motivo !== 'sin' ? 'No aplica por el motivo del retiro' : `${dec(r.dInd,1)} días de salario`;
   $('rSal').textContent = fmt(r.salMes); $('sSal').textContent = r.auxMes ? `Más ${fmt(r.auxMes)} de transporte` : 'Sin auxilio de transporte';
 
-  const det = [`<p>Salario del mes: <b>${fmt(p.pago)} × ${p.dSem} días × 4,33 = ${fmt(r.salMes)}</b>. Base para prima y cesantías: <b>${fmt(r.base)}</b>.</p>`,
-    `<p>Prima: ${fmt(r.base)} × ${r.dPrima} ÷ 360. Cesantías: ${fmt(r.base)} × ${r.dCes} ÷ 360. Vacaciones: ${fmt(r.salMes)} ÷ 30 × ${dec(r.vacPend)} días.</p>`];
+  const det = [];
+  if(porHora) det.push(`<p>Pago por día: <b>${fmt(valor)} × ${h} horas = ${fmt(p.pago)}</b>.</p>`);
+  det.push(`<p>Salario del mes: <b>${fmt(p.pago)} × ${p.dSem} días × 4,33 = ${fmt(r.salMes)}</b>. Base para prima y cesantías: <b>${fmt(r.base)}</b>.</p>`,
+    `<p>Prima: ${fmt(r.base)} × ${r.dPrima} ÷ 360. Cesantías: ${fmt(r.base)} × ${r.dCes} ÷ 360. Vacaciones: ${fmt(r.salMes)} ÷ 30 × ${dec(r.vacPend)} días.</p>`);
   const minimo = minDia(h);
-  if(p.pago < Math.round(minimo)) det.push(`<div class="alerta">El pago está por debajo del mínimo legal para ${h} horas, que es de <b>${fmt(minimo)}</b> por día sin contar el transporte. Al liquidar se le deben también esas diferencias de salario, que esta calculadora no suma.</div>`);
+  if(porHora ? valor < Math.round(HORA*7/6) : p.pago < Math.round(minimo)) det.push(`<div class="alerta">El pago está por debajo del mínimo legal para ${h} ${h === 1 ? 'hora' : 'horas'}, que es de <b>${fmt(minimo)}</b> por día (${fmt(HORA*7/6)} por hora) sin contar el transporte. Al liquidar se le deben también esas diferencias de salario, que esta calculadora no suma.</div>`);
+  if(dom && h < 4) det.push('<div class="alerta">En el servicio doméstico, el Decreto 0993 de 2026 fija una jornada mínima de cuatro horas continuas.</div>');
   if(p.dSem * h > 42) det.push('<div class="alerta">Con esos días y horas se pasa de las 42 horas semanales de la jornada máxima. Las horas de más se pagan como horas extra, y esta calculadora no las incluye.</div>');
   if(r.salMes > 2*SMMLV && p.aux) det.push('<div class="alerta">Con un salario de más de dos salarios mínimos al mes no hay derecho al auxilio de transporte, así que no se sumó.</div>');
   if(motivo === 'sin' && r.tot <= 60) det.push('<div class="alerta">Si se pactó por escrito un periodo de prueba y el despido ocurrió dentro de él, no hay indemnización.</div>');
@@ -280,8 +293,9 @@ $('mDiaS').textContent = `${fmt(DIARIO)} de salario + ${fmt(DIARIO/6)} de descan
 $('mHora').textContent = fmt(HORA);
 $('mAux').textContent = fmt(AUX_DIA);
 $('pago').value = miles(Math.round(minDia(7)));
+$('modo').addEventListener('change', () => { $('pago').value = miles(Math.round($('modo').value === 'hora' ? HORA*7/6 : minDia(+$('horas').value))); calc(); });
 $('pago').addEventListener('input', () => { const v = parse($('pago').value); $('pago').value = v ? miles(v) : ''; calc(); });
-['diasSem','horas','aux','motivo','tipo','primaPag','cesPag','vacDisf','iniD','iniM','iniA','finD','finM','finA','pactD','pactM','pactA']
+['oficio','modo','diasSem','horas','aux','motivo','tipo','primaPag','cesPag','vacDisf','iniD','iniM','iniA','finD','finM','finA','pactD','pactM','pactA']
   .forEach(id => { $(id).addEventListener('change', calc); $(id).addEventListener('input', calc); });
 window.addEventListener('resize', enviarAltura);
 window.addEventListener('load', enviarAltura);
