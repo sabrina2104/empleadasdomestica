@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto hay que pagarle a una trabajadora doméstica por días al liquidarla?</title>
+<meta name="claude:search" content="Calculadora de liquidación para trabajadoras y trabajadores domésticos que trabajan por días u horas en Colombia. La persona escribe cuánto paga por día, los días a la semana, las horas, las fechas del contrato y el motivo del retiro, y ve la prima, las cesantías, los intereses, las vacaciones y la indemnización. Muestra el pago mínimo por día y por hora de 2026. Liquidador de empleada doméstica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+.calc-liq{font-family:Inter,system-ui,sans-serif}
+.calc-liq{--bg:#ffffff;--soft:#ebf6fc;--ink:#1b1b1b;--muted:#606060;--line:#a8d7f1;--accent:#009bd4;--accent-soft:#d5ebf9;
+  color:var(--ink);background:var(--bg);line-height:1.45;font-size:16px;text-align:left;max-width:760px;margin:0 auto;padding:16px}
+.calc-liq,.calc-liq *{box-sizing:border-box;min-width:0;letter-spacing:normal;text-transform:none;text-shadow:none}
+.calc-liq h1,.calc-liq h2,.calc-liq h3,.calc-liq p,.calc-liq ul,.calc-liq li,.calc-liq label{font-family:inherit;color:var(--ink);text-align:left}
+.calc-liq h1{font-size:1.4rem;line-height:1.25;margin:0 0 6px;font-weight:700}
+.calc-liq h2{font-size:1.05rem;line-height:1.3;margin:24px 0 10px;font-weight:700}
+.calc-liq h3{font-size:.92rem;line-height:1.3;margin:4px 0 10px;font-weight:700}
+.calc-liq p{margin:0 0 6px}
+.calc-liq .lead{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.calc-liq .card{background:var(--soft);border:0;border-radius:12px;padding:16px;margin:0 0 14px}
+.calc-liq .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.calc-liq .grid3,.calc-liq .mins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.calc-liq .fecha{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,1fr);gap:6px}
+.calc-liq label,.calc-liq .lab{display:block;font-size:.85rem;color:var(--muted);margin:0 0 4px;font-weight:400}
+.calc-liq select,.calc-liq input[type=number],.calc-liq input[type=text]{display:block;width:100%;height:auto;min-height:44px;margin:0;font-family:inherit;font-size:16px;line-height:1.3;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);box-shadow:none;float:none}
+.calc-liq input.big{font-size:1.15rem;font-weight:600}
+.calc-liq select:focus,.calc-liq input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.calc-liq .chk{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.88rem}
+.calc-liq .chk input{width:18px;height:18px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+.calc-liq .hint{font-size:.78rem;color:var(--muted);margin-top:4px}
+.calc-liq .sep{border:0;border-top:1px solid var(--line);margin:16px 0;height:0;background:none}
+.calc-liq .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.calc-liq .box{border-radius:10px;padding:12px;background:#fff;border:1px solid var(--line)}
+.calc-liq .k{font-size:.8rem;color:var(--muted)}
+.calc-liq .v{font-size:1.3rem;font-weight:700;margin-top:2px;color:var(--ink);overflow-wrap:anywhere}
+.calc-liq .s{font-size:.78rem;color:var(--muted);margin-top:2px}
+.calc-liq .main{background:var(--accent-soft);border-color:transparent;grid-column:1/-1}
+.calc-liq .main .v{font-size:1.9rem}
+.calc-liq .detail{font-size:.86rem;color:var(--muted);margin-top:12px}
+.calc-liq .detail p{color:var(--muted)}
+.calc-liq .detail b,.calc-liq .note b{color:var(--ink);font-weight:600}
+.calc-liq .note{font-size:.8rem;color:var(--muted);margin:0;padding-left:18px}
+.calc-liq .note li{margin:0 0 6px;color:var(--muted);font-size:.8rem;list-style:disc}
+.calc-liq p.note{padding:0}
+.calc-liq .tag{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;font-weight:600;vertical-align:middle;background:var(--accent-soft);color:var(--ink)}
+.calc-liq .alerta{background:#fff;border-left:4px solid var(--accent);padding:8px 10px;border-radius:6px;margin-top:8px;font-size:.84rem;color:var(--ink)}
+.calc-liq a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:2px}
+.calc-liq .hide{display:none}
+@media (max-width:620px){.calc-liq .grid,.calc-liq .grid3,.calc-liq .mins{grid-template-columns:minmax(0,1fr)}.calc-liq .res{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.calc-liq .main .v{font-size:1.6rem}}
+@media (max-width:360px){.calc-liq{padding:10px}.calc-liq .card{padding:12px}.calc-liq .res{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.calc-liq *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="calc-liq" id="calc-liq">
+  <h1>¿Cuánto hay que pagarle a una trabajadora doméstica por días al liquidarla?</h1>
+  <p class="lead">Escriba cuánto le paga por cada día, cuántos días a la semana trabaja y las fechas del contrato. La calculadora suma la prima, las cesantías con sus intereses, las vacaciones y, si hay despido sin justa causa, la indemnización. <span class="tag">Trabajo doméstico por días u horas, 2026</span></p>
+
+  <div class="card">
+    <h3>Lo mínimo que se puede pagar en 2026</h3>
+    <div class="mins">
+      <div class="box"><div class="k">Por un día de 7 horas</div><div class="v" id="cl-mDia">–</div><div class="s" id="cl-mDiaS"></div></div>
+      <div class="box"><div class="k">Por cada hora</div><div class="v" id="cl-mHora">–</div><div class="s" id="cl-mHoraS"></div></div>
+      <div class="box"><div class="k">Transporte por día trabajado</div><div class="v" id="cl-mAux">–</div><div class="s">Se paga aparte, por cada día que va a trabajar</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>El trabajo</h3>
+    <div class="grid3">
+      <div><label for="cl-diasSem">Días a la semana</label><select id="cl-diasSem"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+      <div><label for="cl-horas">Horas por día</label><select id="cl-horas"><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option></select></div>
+      <div><label for="cl-pago">Pago por día, sin transporte</label><input type="text" id="cl-pago" class="big" inputmode="numeric" autocomplete="off"></div>
+    </div>
+    <div class="hint">Escriba el pago de cada día sin el auxilio de transporte. Si le paga una suma que ya incluye el transporte, réstele lo del transporte.</div>
+    <div class="chk"><input type="checkbox" id="cl-aux" checked><label for="cl-aux" style="margin:0;color:inherit;font-size:inherit">Recibe auxilio de transporte (no vive donde trabaja)</label></div>
+
+    <hr class="sep">
+    <h3>El contrato</h3>
+    <div class="grid">
+      <div role="group" aria-labelledby="cl-lIni"><span class="lab" id="cl-lIni">Primer día de trabajo</span>
+        <div class="fecha"><select id="cl-iniD" aria-label="Día"></select><select id="cl-iniM" aria-label="Mes"></select><select id="cl-iniA" aria-label="Año"></select></div></div>
+      <div role="group" aria-labelledby="cl-lFin"><span class="lab" id="cl-lFin">Último día de trabajo</span>
+        <div class="fecha"><select id="cl-finD" aria-label="Día"></select><select id="cl-finM" aria-label="Mes"></select><select id="cl-finA" aria-label="Año"></select></div></div>
+      <div><label for="cl-motivo">¿Por qué termina?</label>
+        <select id="cl-motivo">
+          <option value="ren" selected>Renuncia</option>
+          <option value="mut">Mutuo acuerdo</option>
+          <option value="jus">Despido con justa causa</option>
+          <option value="plazo">Fin del plazo (contrato fijo)</option>
+          <option value="sin">Despido sin justa causa</option>
+        </select>
+      </div>
+      <div id="cl-boxTipo" class="hide"><label for="cl-tipo">Tipo de contrato</label>
+        <select id="cl-tipo">
+          <option value="ind" selected>Indefinido o verbal</option>
+          <option value="fijo">A término fijo</option>
+        </select>
+      </div>
+      <div id="cl-boxPact" class="hide" role="group" aria-labelledby="cl-lPact"><span class="lab" id="cl-lPact">El contrato fijo terminaba el</span>
+        <div class="fecha"><select id="cl-pactD" aria-label="Día"></select><select id="cl-pactM" aria-label="Mes"></select><select id="cl-pactA" aria-label="Año"></select></div></div>
+    </div>
+
+    <hr class="sep">
+    <h3>Lo que ya se pagó</h3>
+    <div class="grid3">
+      <div><label for="cl-primaPag">Primas anteriores</label>
+        <select id="cl-primaPag"><option value="si" selected>Se pagaron</option><option value="no">Nunca se pagaron</option></select>
+      </div>
+      <div><label for="cl-cesPag">Cesantías de otros años</label>
+        <select id="cl-cesPag"><option value="si" selected>Se consignaron</option><option value="no">Nunca se pagaron</option></select>
+      </div>
+      <div><label for="cl-vacDisf">Días de vacaciones tomados</label><input type="number" id="cl-vacDisf" min="0" step="1" value="0" inputmode="numeric"></div>
+    </div>
+
+    <div class="res">
+      <div class="box main"><div class="k">Total de la liquidación</div><div class="v" id="cl-rTot">–</div><div class="s" id="cl-sTot"></div></div>
+      <div class="box"><div class="k">Prima</div><div class="v" id="cl-rPrima">–</div><div class="s" id="cl-sPrima"></div></div>
+      <div class="box"><div class="k">Cesantías</div><div class="v" id="cl-rCes">–</div><div class="s" id="cl-sCes"></div></div>
+      <div class="box"><div class="k">Intereses a las cesantías</div><div class="v" id="cl-rInt">–</div><div class="s">12 % anual</div></div>
+      <div class="box"><div class="k">Vacaciones</div><div class="v" id="cl-rVac">–</div><div class="s" id="cl-sVac"></div></div>
+      <div class="box"><div class="k">Indemnización</div><div class="v" id="cl-rInd">–</div><div class="s" id="cl-sInd"></div></div>
+      <div class="box"><div class="k">Salario del mes que se usa</div><div class="v" id="cl-rSal">–</div><div class="s" id="cl-sSal"></div></div>
+    </div>
+    <div class="detail" id="cl-detail"></div>
+  </div>
+
+  <h2>Cómo se calcula</h2>
+  <div class="card">
+    <ul class="note">
+      <li><b>Salario del mes.</b> Se multiplica el pago de cada día por los días a la semana y por 4,33, el promedio de semanas de un mes, como lo hace el Ministerio del Trabajo en el Concepto 13664 de 2025.</li>
+      <li><b>Pago mínimo.</b> El salario mínimo de 2026 es de $1'750.905 (Decreto 1469 de 2025) y en el trabajo por días se paga en proporción al tiempo trabajado (Decreto 0993 de 2026). Quien no trabaja todos los días hábiles tiene derecho al descanso dominical en proporción al tiempo laborado (Código Sustantivo del Trabajo, art. 173, num. 5); por eso el mínimo por día suma la sexta parte de un día de descanso. La hora vale el salario mínimo dividido entre 210: 42 horas a la semana repartidas en 6 días y multiplicadas por 30, según la metodología del Concepto 16177 de 2023 del Ministerio del Trabajo.</li>
+      <li><b>Auxilio de transporte.</b> Son $249.095 al mes (Decreto 1470 de 2025) y se paga solo por los días trabajados (Ley 15 de 1959, art. 2, parágrafo, y Decreto 1258 de 1959, art. 5), o sea $8.303 por día. Para liquidar la prima y las cesantías se suma al salario (Ley 1 de 1963, art. 7). No entra en las vacaciones ni en la indemnización.</li>
+      <li><b>Prima.</b> Son 30 días de salario por año, pagados en junio y diciembre, y le corresponde también a quien trabaja por días (Código Sustantivo del Trabajo, art. 306, modificado por la Ley 1788 de 2016). La calculadora liquida el semestre en curso, o todo el contrato si nunca se pagó.</li>
+      <li><b>Cesantías.</b> Un mes de salario por cada año trabajado (Código Sustantivo del Trabajo, art. 249). Al terminar el contrato se le pagan directamente a la trabajadora. La calculadora cuenta el año en curso, o todo el contrato si nunca se consignaron.</li>
+      <li><b>Intereses.</b> El 12 % anual sobre las cesantías, en proporción al tiempo (Ley 52 de 1975). Si nunca se pagaron, se calculan año por año.</li>
+      <li><b>Vacaciones.</b> 15 días hábiles por año, pagados con el salario ordinario (Código Sustantivo del Trabajo, arts. 186 y 192). Al terminar el contrato se pagan las que no disfrutó, en proporción al tiempo.</li>
+      <li><b>Indemnización.</b> Solo en despido sin justa causa (Código Sustantivo del Trabajo, art. 64). En contrato indefinido, con salario menor a 10 salarios mínimos, son 30 días de salario por el primer año y 20 por cada año siguiente, en proporción a la fracción. En contrato fijo, son los salarios del tiempo que faltaba, con un mínimo de 15 días. Antes de despedir, el empleador debe escuchar a la trabajadora sobre los hechos (Ley 2466 de 2025, art. 7, par. 6).</li>
+      <li><b>Lo que no cubre.</b> Los aportes a salud, pensión y riesgos laborales, que se pagan cada mes por la PILA; la dotación; la sanción por no pagar a tiempo; las horas extra, y los salarios que se deban. Si el pago cambió durante el contrato, el resultado es aproximado. La calculadora cuenta todos los meses de 30 días y redondea al peso.</li>
+      <li><b>Si no le pagan.</b> Puede presentar una queja ante el Ministerio del Trabajo o usar su calculadora laboral, que tiene la opción de trabajador por días.</li>
+    </ul>
+  </div>
+  <p class="note">Fuentes: <a href="https://normativa.colpensiones.gov.co/colpensiones/docs/codigo_sustantivo_trabajo.htm" target="_blank" rel="noopener">Código Sustantivo del Trabajo</a> · <a href="https://cancilleria.gov.co/normograma/compilacion/docs/ley_2466_2025.htm" target="_blank" rel="noopener">Ley 2466 de 2025</a> · <a href="https://cancilleria.gov.co/normograma/compilacion/docs/decreto_0993_2026.htm" target="_blank" rel="noopener">Decreto 0993 de 2026</a> · <a href="https://sidn.ramajudicial.gov.co/SIDN//NORMATIVA/TEXTOS_COMPLETOS/5_DECRETOS/DECRETOS%202025/Decreto%201469%20de%202025.pdf" target="_blank" rel="noopener">Decreto 1469 de 2025</a> · <a href="https://cancilleria.gov.co/normograma/compilacion/docs/decreto_1470_2025.htm" target="_blank" rel="noopener">Decreto 1470 de 2025</a> · <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=171451" target="_blank" rel="noopener">Ley 15 y Decreto 1258 de 1959</a> · <a href="https://normograma.com/keralty/compilacion/docs/concepto_mintrabajo_0013664_2025.htm" target="_blank" rel="noopener">Concepto 13664 de 2025, Ministerio del Trabajo</a> · <a href="https://cdn.actualicese.com/normatividad/2023/Conceptos/C16177-23.pdf" target="_blank" rel="noopener">Concepto 16177 de 2023, Ministerio del Trabajo</a> · <a href="https://app2.mintrabajo.gov.co/calculadoralaboral/" target="_blank" rel="noopener">Calculadora laboral del Ministerio del Trabajo</a></p>
+</div>
+<script>
+(function(){
+// ===================== Valores que se actualizan cada año =====================
+const SMMLV = 1750905;      // Decreto 1469 de 2025
+const AUX = 249095;         // Decreto 1470 de 2025
+const HORAS_MES = 210;      // 42 horas semanales ÷ 6 × 30 (jornada desde el 15 de julio de 2026)
+const SEM = 4.33;           // semanas promedio de un mes (Concepto 13664 de 2025)
+const HOY_A = 2026;
+// ==============================================================================
+
+const HORA = SMMLV / HORAS_MES, DIARIO = SMMLV / 30, AUX_DIA = AUX / 30;
+const minDia = h => HORA * h * 7 / 6;   // horas × valor hora + sexta parte por descanso dominical
+
+// Fechas con meses de 30 días
+const n360 = f => f.a*360 + (f.m-1)*30 + Math.min(f.d, 30);
+const dias = (x, y) => n360(y) - n360(x) + 1;
+const mayor = (x, y) => n360(x) >= n360(y) ? x : y;
+const valida = f => f.d <= new Date(f.a, f.m, 0).getDate();
+
+// Cálculo puro: recibe los datos y devuelve todos los valores
+function liquidar(p){
+  const salMes = p.pago * p.dSem * SEM;
+  const auxMes = p.aux && salMes <= 2*SMMLV ? AUX_DIA * p.dSem * SEM : 0;
+  const base = salMes + auxMes;
+  const tot = dias(p.ini, p.fin);
+  const iniSem = {a: p.fin.a, m: p.fin.m >= 7 ? 7 : 1, d: 1};
+  const dPrima = p.primaPag ? dias(mayor(p.ini, iniSem), p.fin) : tot;
+  const dCes = p.cesPag ? dias(mayor(p.ini, {a: p.fin.a, m: 1, d: 1}), p.fin) : tot;
+  const prima = base * dPrima / 360;
+  const ces = base * dCes / 360;
+  let inte = 0;
+  if(p.cesPag) inte = ces * dCes * 0.12 / 360;
+  else {   // año por año: cesantías de cada año × días del año × 12 % ÷ 360
+    for(let a = p.ini.a; a <= p.fin.a; a++){
+      const d = dias(a === p.ini.a ? p.ini : {a, m:1, d:1}, a === p.fin.a ? p.fin : {a, m:12, d:30});
+      inte += (base * d / 360) * d * 0.12 / 360;
+    }
+  }
+  const vacPend = Math.max(0, tot * 15 / 360 - p.vacDisf);
+  const vac = salMes / 30 * vacPend;
+  let ind = 0, dInd = 0;
+  if(p.motivo === 'sin'){
+    if(p.tipo === 'ind'){
+      const alto = salMes >= 10*SMMLV, anios = tot / 360;
+      dInd = (alto ? 20 : 30) + Math.max(0, anios - 1) * (alto ? 15 : 20);
+    } else if(p.pact){
+      dInd = Math.max(15, n360(p.pact) - n360(p.fin));
+    }
+    ind = salMes / 30 * dInd;
+  }
+  const r = x => Math.round(x);
+  const out = {salMes:r(salMes), auxMes:r(auxMes), base:r(base), tot, dPrima, dCes, vacPend,
+    prima:r(prima), ces:r(ces), inte:r(inte), vac:r(vac), ind:r(ind), dInd};
+  out.total = out.prima + out.ces + out.inte + out.vac + out.ind;
+  return out;
+}
+if(typeof module !== 'undefined'){ module.exports = {liquidar, minDia}; }
+if(typeof document === 'undefined') return;
+
+// ===================== Interfaz =====================
+const $ = id => document.getElementById('cl-' + id);
+const miles = n => { const g = Math.round(n).toLocaleString('es-CO').split('.');
+  if(g.length < 3) return g.join('.');
+  const k = g.length - 3; return (k ? g.slice(0, k+1).join('.') : g[0]) + "'" + g.slice(k+1).join('.'); };
+const fmt = n => '$' + miles(n);
+const dec = (n, d=2) => n.toFixed(d).replace('.', ',').replace(/,?0+$/, '');
+const parse = s => Number(String(s).split(',')[0].replace(/[^\d]/g, '')) || 0;
+const largo = n => n === 1 ? '1 día' : `${miles(n)} días`;
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+
+function llenar(pref, a0, a1, f){
+  $(pref+'D').innerHTML = Array.from({length:31}, (_, i) => `<option value="${i+1}"${i+1===f.d?' selected':''}>${i+1}</option>`).join('');
+  $(pref+'M').innerHTML = MESES.map((m, i) => `<option value="${i+1}"${i+1===f.m?' selected':''}>${m}</option>`).join('');
+  let h = ''; for(let a = a0; a <= a1; a++) h += `<option value="${a}"${a===f.a?' selected':''}>${a}</option>`;
+  $(pref+'A').innerHTML = h;
+}
+const fecha = pref => ({d: +$(pref+'D').value, m: +$(pref+'M').value, a: +$(pref+'A').value});
+const texto = f => `${f.d} de ${MESES[f.m-1]} de ${f.a}`;
+
+function calc(){
+  const motivo = $('motivo').value;
+  $('boxTipo').classList.toggle('hide', motivo !== 'sin');
+  const fijo = motivo === 'sin' && $('tipo').value === 'fijo';
+  $('boxPact').classList.toggle('hide', !fijo);
+
+  const p = {pago: parse($('pago').value), dSem: +$('diasSem').value, aux: $('aux').checked,
+    ini: fecha('ini'), fin: fecha('fin'), motivo, tipo: $('tipo').value, pact: fijo ? fecha('pact') : null,
+    primaPag: $('primaPag').value === 'si', cesPag: $('cesPag').value === 'si',
+    vacDisf: Math.max(0, Number($('vacDisf').value) || 0)};
+  const h = +$('horas').value;
+  $('mHoraS').textContent = `Con el descanso proporcional, ${fmt(HORA*7/6)} por hora. Con ${h} horas al día, el mínimo es ${fmt(minDia(h))}`;
+
+  for(const [f, n] of [[p.ini,'El primer día'],[p.fin,'El último día']].concat(fijo ? [[p.pact,'La fecha del contrato fijo']] : []))
+    if(!valida(f)) return limpiar(`${n} no existe: ${MESES[f.m-1]} de ${f.a} no tiene ${f.d} días.`);
+  if(!p.pago) return limpiar('Escriba cuánto le paga por cada día de trabajo.');
+  if(n360(p.fin) < n360(p.ini)) return limpiar('El último día de trabajo no puede ser anterior al primero.');
+  if(fijo && n360(p.pact) < n360(p.fin)) return limpiar('La fecha en que terminaba el contrato fijo no puede ser anterior al último día de trabajo.');
+
+  const r = liquidar(p);
+  $('rTot').textContent = fmt(r.total);
+  $('sTot').textContent = `Del ${texto(p.ini)} al ${texto(p.fin)}: ${largo(r.tot)}, contados con meses de 30 días`;
+  $('rPrima').textContent = fmt(r.prima); $('sPrima').textContent = largo(r.dPrima);
+  $('rCes').textContent = fmt(r.ces); $('sCes').textContent = largo(r.dCes);
+  $('rInt').textContent = fmt(r.inte);
+  $('rVac').textContent = fmt(r.vac); $('sVac').textContent = `${dec(r.vacPend)} días pendientes`;
+  $('rInd').textContent = fmt(r.ind);
+  $('sInd').textContent = motivo !== 'sin' ? 'No aplica por el motivo del retiro' : `${dec(r.dInd,1)} días de salario`;
+  $('rSal').textContent = fmt(r.salMes); $('sSal').textContent = r.auxMes ? `Más ${fmt(r.auxMes)} de transporte` : 'Sin auxilio de transporte';
+
+  const det = [`<p>Salario del mes: <b>${fmt(p.pago)} × ${p.dSem} días × 4,33 = ${fmt(r.salMes)}</b>. Base para prima y cesantías: <b>${fmt(r.base)}</b>.</p>`,
+    `<p>Prima: ${fmt(r.base)} × ${r.dPrima} ÷ 360. Cesantías: ${fmt(r.base)} × ${r.dCes} ÷ 360. Vacaciones: ${fmt(r.salMes)} ÷ 30 × ${dec(r.vacPend)} días.</p>`];
+  const minimo = minDia(h);
+  if(p.pago < Math.round(minimo)) det.push(`<div class="alerta">El pago está por debajo del mínimo legal para ${h} horas, que es de <b>${fmt(minimo)}</b> por día sin contar el transporte. Al liquidar se le deben también esas diferencias de salario, que esta calculadora no suma.</div>`);
+  if(p.dSem * h > 42) det.push('<div class="alerta">Con esos días y horas se pasa de las 42 horas semanales de la jornada máxima. Las horas de más se pagan como horas extra, y esta calculadora no las incluye.</div>');
+  if(r.salMes > 2*SMMLV && p.aux) det.push('<div class="alerta">Con un salario de más de dos salarios mínimos al mes no hay derecho al auxilio de transporte, así que no se sumó.</div>');
+  if(motivo === 'sin' && r.tot <= 60) det.push('<div class="alerta">Si se pactó por escrito un periodo de prueba y el despido ocurrió dentro de él, no hay indemnización.</div>');
+  $('detail').innerHTML = det.join('');
+  enviarAltura();
+}
+function limpiar(msg){
+  ['rTot','rPrima','rCes','rInt','rVac','rInd','rSal'].forEach(id => $(id).textContent = '–');
+  ['sTot','sPrima','sCes','sVac','sInd','sSal'].forEach(id => $(id).textContent = '');
+  $('detail').textContent = msg; enviarAltura();
+}
+function enviarAltura(){
+  try{ if(window.parent !== window) window.parent.postMessage({tipo:'calc-liquidacion-altura', altura: document.documentElement.scrollHeight}, '*'); }catch(e){}
+}
+
+llenar('ini', HOY_A - 15, HOY_A, {d:2, m:2, a:HOY_A});
+llenar('fin', HOY_A - 1, HOY_A + 1, {d:15, m:12, a:HOY_A});
+llenar('pact', HOY_A, HOY_A + 4, {d:1, m:2, a:HOY_A + 1});
+$('mDia').textContent = fmt(minDia(7));
+$('mDiaS').textContent = `${fmt(DIARIO)} de salario + ${fmt(DIARIO/6)} de descanso dominical proporcional`;
+$('mHora').textContent = fmt(HORA);
+$('mAux').textContent = fmt(AUX_DIA);
+$('pago').value = miles(Math.round(minDia(7)));
+$('pago').addEventListener('input', () => { const v = parse($('pago').value); $('pago').value = v ? miles(v) : ''; calc(); });
+['diasSem','horas','aux','motivo','tipo','primaPag','cesPag','vacDisf','iniD','iniM','iniA','finD','finM','finA','pactD','pactM','pactA']
+  .forEach(id => { $(id).addEventListener('change', calc); $(id).addEventListener('input', calc); });
+window.addEventListener('resize', enviarAltura);
+window.addEventListener('load', enviarAltura);
+calc();
+})();
+</script>
+</body>
+</html>
